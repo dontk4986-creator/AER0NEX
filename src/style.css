@@ -1,52 +1,86 @@
+
 * {
   box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
-body {
+html, body, #app {
+  width: 100%;
+  height: 100%;
   margin: 0;
-  background: black;
+  overflow: hidden;
+  background: #050a10;
   color: white;
   font-family: Arial, sans-serif;
 }
 
-#game {
-  width: 100vw;
-  height: 100dvh;
-  overflow: hidden;
-  position: relative;
-  background: #111;
-}
-
 #camera {
+  position: absolute;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  position: absolute;
+  inset: 0;
 }
 
-#hud {
+#game {
   position: absolute;
   inset: 0;
-  padding: 18px;
-  pointer-events: none;
+  overflow: hidden;
 }
 
-header, #stats, footer {
+#three-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+header {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  right: 18px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  z-index: 4;
 }
 
-header b {
-  color: #35ff9b;
-  font-size: 23px;
+.brand {
+  font-size: 24px;
+  font-weight: 900;
+  color: #39ffc0;
+  letter-spacing: 3px;
+  text-shadow: 0 0 12px #16a77c;
 }
 
-#stats {
-  margin-top: 24px;
-  background: #0009;
-  padding: 12px;
+#gps {
+  font-size: 10px;
+  padding: 8px;
+  border-radius: 7px;
+  background: #07131bdc;
+}
+
+.stats {
+  position: absolute;
+  top: 75px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-around;
+  padding: 13px 5px;
+  border: 1px solid #45d6b355;
   border-radius: 10px;
+  background: #06121cce;
+  z-index: 4;
+  font-size: 12px;
+}
+
+.stats b {
+  color: #42ffb5;
+  margin-left: 4px;
 }
 
 #crosshair {
@@ -54,41 +88,83 @@ header b {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-size: 36px;
-  color: #35ff9b;
+  z-index: 5;
+  color: #43ffb8;
+  font-size: 35px;
+  text-shadow: 0 0 10px #43ffb8;
 }
 
-#enemy {
+#notice {
   position: absolute;
   top: 35%;
   width: 100%;
-  left: 0;
   text-align: center;
-  color: #ff4545;
+  color: #ff5454;
+  font-size: 13px;
   font-weight: bold;
+  letter-spacing: 2px;
+  z-index: 4;
 }
 
-footer {
+#weapon {
   position: absolute;
-  bottom: 30px;
+  bottom: 135px;
+  right: 20px;
+  z-index: 4;
+  text-align: right;
+  background: #07131bcc;
+  border: 1px solid #35eaff77;
+  border-radius: 8px;
+  padding: 9px 13px;
+}
+
+.weapon-name {
+  color: #45eaff;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+#ammo {
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.controls {
+  position: absolute;
   left: 15px;
   right: 15px;
+  bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 6;
 }
 
 button {
-  pointer-events: auto;
-  border: 2px solid #35ff9b;
-  background: #071c16dd;
-  color: white;
+  width: 57px;
+  height: 57px;
   border-radius: 50%;
-  width: 65px;
-  height: 65px;
+  color: white;
+  background: #091b27e8;
+  border: 2px solid #40eac0;
+  font-size: 17px;
   font-weight: bold;
+  box-shadow: 0 0 12px #0a947955;
 }
 
 #fire {
-  width: 85px;
-  height: 85px;
-  background: #a32222dd;
-  border-color: #ff5555;
+  width: 82px;
+  height: 82px;
+  background: #8c2020e8;
+  border: 3px solid #ff6666;
+  font-size: 14px;
+  box-shadow: 0 0 16px #ff333366;
+}
+
+#drop {
+  font-size: 11px;
+}
+
+button:active {
+  transform: scale(0.92);
 }

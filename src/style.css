@@ -9,13 +9,13 @@ html, body, #app {
   height: 100%;
   margin: 0;
   overflow: hidden;
-  background: #05080d;
+  background: #05090f;
   color: white;
   font-family: Arial, sans-serif;
   touch-action: none;
 }
 
-#camera, #game {
+#camera, #stage, #stage canvas {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -24,81 +24,85 @@ html, body, #app {
 
 #camera {
   object-fit: cover;
-  background: #111;
+  background: #05090f;
 }
 
-#game {
-  z-index: 2;
+#stage {
   pointer-events: none;
+  z-index: 2;
 }
 
-#top {
+header {
   position: absolute;
   z-index: 5;
   top: 0;
-  left: 0;
-  right: 0;
-  padding: 18px 15px;
-  background: linear-gradient(#05080ddd, transparent);
+  width: 100%;
+  padding: 17px;
+  background: linear-gradient(#02060de8, transparent);
 }
 
-.brand {
+.logo {
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 4px;
-  color: #5af6ff;
+  color: #5af3ff;
 }
 
-.brand small {
+.logo small {
   display: block;
+  margin-top: 4px;
   font-size: 9px;
   letter-spacing: 3px;
   color: white;
-  margin-top: 4px;
 }
 
 .stats {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 15px;
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #b7c8d8;
+  margin-top: 16px;
+  font-size: 10px;
+  color: #a9c0d0;
 }
 
 .stats b {
   display: block;
-  margin-top: 5px;
-  font-size: 19px;
+  margin-top: 4px;
+  font-size: 20px;
   color: white;
 }
 
-#gps {
+#mission {
   position: absolute;
   z-index: 5;
   top: 112px;
-  left: 15px;
+  left: 12px;
+  padding: 8px 10px;
   font-size: 9px;
   letter-spacing: 1px;
-  color: #5af6ff;
-  background: #06111bcc;
-  padding: 7px 9px;
-  border: 1px solid #5af6ff55;
+  color: #5af3ff;
+  background: #061522dd;
+  border: 1px solid #5af3ff55;
   border-radius: 5px;
 }
 
-#message {
+#notice {
   position: absolute;
-  z-index: 5;
-  top: 27%;
+  z-index: 6;
+  top: 29%;
+  left: 0;
   width: 100%;
   text-align: center;
   font-size: 12px;
   font-weight: bold;
   letter-spacing: 3px;
-  color: #5af6ff;
-  text-shadow: 0 0 10px #00cfff;
+  color: #5af3ff;
+  opacity: 0;
+  transition: opacity .2s;
+  text-shadow: 0 0 15px #00cfff;
+}
+
+#notice.show {
+  opacity: 1;
 }
 
 #crosshair {
@@ -106,138 +110,154 @@ html, body, #app {
   z-index: 5;
   top: 48%;
   left: 50%;
-  width: 25px;
-  height: 25px;
-  transform: translate(-50%, -50%);
-  border: 1px solid #5af6ff;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #5af3ff;
   border-radius: 50%;
-  opacity: .9;
+  transform: translate(-50%, -50%);
 }
 
 #crosshair i, #crosshair b {
   position: absolute;
-  background: #5af6ff;
+  background: #5af3ff;
 }
 
 #crosshair i {
+  top: -7px;
+  left: 13px;
   width: 1px;
-  height: 35px;
-  top: -6px;
-  left: 11px;
+  height: 40px;
 }
 
 #crosshair b {
+  top: 13px;
+  left: -7px;
+  width: 40px;
   height: 1px;
-  width: 35px;
-  left: -6px;
-  top: 11px;
 }
 
-#bottom {
+#weapon {
   position: absolute;
-  z-index: 6;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  padding: 18px;
-  background: linear-gradient(transparent, #05080dee);
+  z-index: 5;
+  left: 15px;
+  bottom: 35px;
+  padding: 10px 13px;
+  background: #061522dc;
+  border-left: 3px solid #5af3ff;
+  border-radius: 4px;
 }
 
-#status {
-  font-size: 10px;
-  letter-spacing: 2px;
-  color: #5af6ff;
-  margin-bottom: 15px;
+.weapon-name {
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.controls {
+.weapon-name small {
+  display: block;
+  margin-top: 4px;
+  color: #5af3ff;
+  font-size: 8px;
+}
+
+#ammo {
+  margin-top: 7px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+#controls {
+  position: absolute;
+  z-index: 7;
+  bottom: 22px;
+  right: 14px;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  gap: 15px;
+  gap: 9px;
 }
 
 button {
-  border: 1px solid #5af6ff;
   color: white;
-  background: #071b2bdf;
-  font-weight: bold;
   cursor: pointer;
+  font-weight: bold;
+  border: 1px solid #5af3ff;
+  background: #071c2ddd;
 }
 
-#reload {
-  width: 54px;
-  height: 54px;
+#heal, #reload {
+  width: 53px;
+  height: 53px;
   border-radius: 50%;
-  font-size: 25px;
+  font-size: 22px;
+}
+
+#controls small {
+  display: block;
+  margin-top: 3px;
+  font-size: 8px;
 }
 
 #fire {
-  width: 105px;
-  height: 70px;
-  border-radius: 12px;
-  background: #a7192cdd;
-  border-color: #ff5366;
-  font-size: 17px;
-  letter-spacing: 2px;
+  width: 83px;
+  height: 83px;
+  border-radius: 50%;
+  border: 3px solid #ff657a;
+  background: radial-gradient(circle, #e33b52, #721525);
+  box-shadow: 0 0 22px #ff244477;
+  font-size: 14px;
+  letter-spacing: 1px;
 }
 
 button:active {
-  transform: scale(.96);
+  transform: scale(.92);
   filter: brightness(1.4);
-}
-
-button:disabled {
-  opacity: .5;
 }
 
 #start {
   position: absolute;
-  z-index: 10;
   inset: 0;
+  z-index: 10;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 25px;
   text-align: center;
-  background: linear-gradient(145deg, #07121f, #020408);
+  background: linear-gradient(145deg, #081a2c, #020408);
 }
 
-.logo {
-  font-size: 43px;
+.title {
+  font-size: 42px;
   font-weight: 900;
   letter-spacing: 8px;
-  color: #5af6ff;
-  text-shadow: 0 0 25px #00b8ff77;
+  color: #5af3ff;
+  text-shadow: 0 0 25px #00bfff88;
 }
 
 #start p {
   font-size: 10px;
-  letter-spacing: 3px;
-  color: #9eabbc;
+  letter-spacing: 4px;
+  color: #9db9cc;
 }
 
-.intro {
+.description {
   margin: 35px 0;
-  line-height: 1.8;
-  color: #c5d0dc;
   font-size: 13px;
+  line-height: 2;
+  color: #d0e0eb;
 }
 
 #startBtn {
   width: 230px;
-  padding: 18px;
+  padding: 17px;
   border-radius: 7px;
-  background: #087d9b;
+  background: #087e9b;
   font-size: 13px;
   letter-spacing: 2px;
 }
 
 #start small {
   margin-top: 25px;
-  max-width: 260px;
-  color: #8995a5;
+  color: #8396a7;
   font-size: 10px;
-  line-height: 1.5;
 }
